@@ -1,0 +1,5 @@
+-- Database and user are automatically created by PostgreSQL from env vars:
+-- POSTGRES_DB: creates the database
+-- POSTGRES_USER: creates the user
+-- POSTGRES_PASSWORD: sets the user password
+-- No additional initialization needed

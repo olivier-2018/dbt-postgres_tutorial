@@ -1,0 +1,4 @@
+# dbt project subfolders
+target/
+dbt_packages/
+logs/
