@@ -56,15 +56,15 @@ cd dbt_project1
 # Test the connection to PostgreSQL
 dbt debug
 ```
-
-A dbt project is created with 2 models located in the "example" folder.  
+**Notes:**
+- A dbt project is created with 2 models located in the "example" folder.  
 Those models creates a table with a column "id" and populate one row, then display the row.  
 ```bash
-# Run the example models
-dbt run
+# Run the example models (inside the dbt_project1 folder)
+dbt run 
 ```
-Logs of the dbt run are located in the 'logs' folder.
-
+- Logs of the dbt run are located in the 'logs' folder.
+- A profile with DB creadentials and related project is create in ~/.dbt folder
 
 ### 5. Configure dbt Profiles
 
@@ -82,8 +82,19 @@ Use the settings defined in your .env:
 ### 6. Run dbt Commands
 
 ```bash
-# Run dbt models
+# cd into the project folder
+cd <my_project>
+
+# Run all dbt models
 dbt run
+
+# Run selected dbt models
+dbt run --select model1.sql model2.sql 
+
+# Run dbt models by environment assuming folder structure:
+# /dbt_project1/models/prod/*.sql
+# /dbt_project1/models/staging/*.sql
+dbt run --select staging.*
 
 # Test data quality
 dbt test
@@ -97,10 +108,10 @@ dbt docs serve
 
 ```bash
 # Stop PostgreSQL container
-docker-compose down
+docker compose down
 
 # View PostgreSQL logs
-docker-compose logs postgres
+docker compose logs postgres
 
 # Access PostgreSQL shell
 docker exec -it dbt_postgres psql -U dbt_user -d dbt_database
@@ -112,9 +123,21 @@ docker exec -it dbt_postgres psql -U dbt_user -d dbt_database
 .
 ├── .venv/                    # Python virtual environment (created by uv)
 ├── requirements.txt          # Python dependencies
+├── .env.sample               # Sample env varriables
 ├── docker-compose.yml        # PostgreSQL service configuration
 ├── README.md                 # This file
-└── my_dbt_project/           # dbt project (created with dbt init)
+├── my_dbt_project            # dbt project (created with dbt init)
+│   ├── README.md
+│   ├── analyses
+│   ├── dbt_packages
+│   ├── dbt_project.yml
+│   ├── logs
+│   ├── macros
+│   ├── models
+│   ├── seeds
+│   ├── snapshots
+│   ├── target
+│   └── tests
 ```
 
 ## Notes
